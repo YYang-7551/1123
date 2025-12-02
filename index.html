@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>这一刻，我想把所有的小小心心都给你</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg1: #ffbfd5;
+      --bg2: #ff8fb8;
+      --bg3: #b37bff;
+      --card-radius: 40px;
+      --card-border: rgba(255,255,255,0.7);
+      --card-bg: rgba(255,255,255,0.06);
+      --text-main: #ffffff;
+      --text-sub: rgba(255,255,255,0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system,BlinkMacSystemFont,"SF Pro Text",
+        "PingFang SC","Microsoft YaHei",sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    /* 小爱心背景层 */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none; /* 不挡住点击 */
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, 0) rotate(45deg);
+      background: radial-gradient(circle at 30% 30%, #fff 0, #ff6ca3 45%, #ff2c7d 100%);
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      animation-name: float-up;
+      animation-timing-function: ease-out;
+      animation-fill-mode: forwards;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle at 30% 30%, #fff 0, #ff6ca3 45%, #ff2c7d 100%);
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -8px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -8px;
+      top: 0;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translate(-50%, 0) scale(0.5) rotate(45deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -120vh) scale(1) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* 页面整体布局 */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 24px auto 40px;
+      padding: 16px 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 40px 56px 56px;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .page {
+        padding: 16px;
+      }
+      .card {
+        padding: 28px 22px 32px;
+        border-radius: 28px;
+      }
+    }
+
+    /* 文字排版 */
+    .label-to {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .dear {
+      font-size: 18px;
+      font-style: italic;
+      letter-spacing: 0.12em;
+      margin-bottom: 30px;
+      color: var(--text-sub);
+    }
+
+    .dear span {
+      font-family: "Times New Roman",serif;
+    }
+
+    .title {
+      font-size: clamp(32px, 4.4vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+      max-width: 32em;
+    }
+
+    .body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-sub);
+      max-width: 40em;
+    }
+
+    .body p + p {
+      margin-top: 12px;
+    }
+
+    .hint {
+      position: absolute;
+      right: 32px;
+      bottom: 22px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .hint {
+        position: static;
+        margin-top: 24px;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<!-- 注意：这里直接给 body 绑定 onclick -->
+<body onclick="dropHeart(event)">
+  <!-- 爱心飘动层 -->
+  <div class="hearts-layer" id="hearts"></div>
+
+  <!-- 内容 -->
+  <main class="page">
+    <section class="card">
+      <div class="label-to">To</div>
+      <div class="dear">
+        Dear <span>雪纯</span>
+      </div>
+      <h1 class="title">这一刻，我想把所有的小心心都给你</h1>
+
+      <p class="subtitle">
+        在这个页面里，每一次点击，都会是我对你悄悄说的一句「我喜欢你」。
+      </p>
+
+      <div class="body">
+        <p>悄悄点一点屏幕，看看到底会出现多少颗心，它们都是为你掉落的。</p>
+        <p>如果有一天，你愿意牵起我的手，我会把这些点点爱心，慢慢拼成一整片温柔给你。</p>
+      </div>
+
+      <div class="hint">✨ 轻轻点一点屏幕，就会掉落一颗心</div>
+    </section>
+  </main>
+
+  <script>
+    // 全局获取 hearts 容器
+    const heartsLayer = document.getElementById('hearts');
+
+    // 点击 body 时会调用这个函数
+    function dropHeart(e) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+
+      const x = e.clientX || (Math.random() * window.innerWidth);
+      heart.style.left = x + 'px';
+      heart.style.bottom = '-20px';
+
+      // 随机动画时长
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+
+      heartsLayer.appendChild(heart);
+
+      heart.addEventListener('animationend', function () {
+        heart.remove();
+      });
+    }
+
+    // 页面加载时先随机飘几颗
+    window.addEventListener('load', function () {
+      for (let i = 0; i < 10; i++) {
+        setTimeout(function () {
+          dropHeart({ clientX: Math.random() * window.innerWidth });
+        }, Math.random() * 2000);
+      }
+    });
+  </script>
+</body>
+</html>
+python -m http.server 8000
+
